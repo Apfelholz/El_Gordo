@@ -5,14 +5,14 @@ Project Description
 This small project simulates an "El Gordo"-style lottery cage with animated balls on an HTML5 canvas. It is an interactive browser demo that randomly selects and displays drawn numbers and places them into a grid visualization.
 
 Directory Structure
-
+```
 el gordo/
 │
-├── elgordo.js         # Main JavaScript animation and logic
-├── index.html         # Page that runs the demo and contains UI elements
-├── style.css          # Visual styling for the demo
-└── README.md          # This document
-
+├── elgordo.js         
+├── index.html         
+├── style.css          
+└── README.md          
+```
 How to Run
 
 - Open the `index.html` file in a modern browser (Chrome, Firefox, Edge). The demo is client-side only and requires no build step.
