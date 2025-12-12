@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>El Gordo Navideño</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <span class="logo">🎄</span>
+                <h1>El Gordo de Navidad</h1>
+                <p class="tagline">Suerte, ilusión y un toque dorado</p>
+            </div>
+            <nav>
+                <button class="cta" onclick="getNumber()">Sacar número</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-grid">
+        <section class="canvas-wrap">
+            <canvas id="myCanvas" style="width:100%; aspect-ratio:2/1; display:block;"></canvas>
+        </section>
+        <section class="number-section">
+            <p id="numberLabel" class="number-label">Tu número aparecerá aquí</p>
+            <p id="numberLarge" class="number-large" aria-live="polite">—</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+    </br>
+        <p>©2025 Jonathan Salomo [<a href="https://github.com/Apfelholz" target="_blank">@Apfelholz</a>]</p>
+    </footer>
+
+    <script src="./elgordo.js"></script>
+</body>
+</html>

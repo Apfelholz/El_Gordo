@@ -1,0 +1,136 @@
+/* Tema navideño: verde oscuro y dorado */
+:root{
+  --green-900:#072b20; /* muy oscuro */
+  --green-700:#0b3d2e;
+  --gold-500:#D4AF37;
+  --gold-400:#FFD966;
+  --bg:#051912;
+  --muted:#bfc9c2;
+  --card-bg: rgba(255,255,255,0.03);
+  --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg,var(--bg), var(--green-900));
+  color:var(--muted);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:20px;
+}
+
+.site-header{
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(0,0,0,0));
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand{display:flex;gap:14px;align-items:center}
+.brand .logo{font-size:34px;}
+.brand h1{margin:0;color:var(--gold-400);font-weight:700}
+.brand .tagline{margin:0;font-size:0.95rem;color:var(--muted)}
+
+.cta{
+  background: linear-gradient(180deg,var(--gold-500), #c6952b);
+  color:var(--green-900);
+  border:none;padding:12px 18px;border-radius:10px;font-weight:700;
+  box-shadow:0 6px 18px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.03) inset;
+  cursor:pointer;transition:transform .12s ease, box-shadow .12s ease;
+}
+.cta:active{transform:translateY(1px)}
+
+.main-grid{
+  display:flex;
+  justify-content:center; /* center the canvas wrap horizontally */
+  align-items:center;     /* center vertically within the main area */
+  gap:24px;
+  padding:28px 0;
+  min-height:60vh; /* give some vertical centering space */
+}
+@media(max-width:900px){
+  .main-grid{flex-direction:column;min-height:auto}
+}
+#canvas-wrap, .canvas-wrap{
+  background:var(--card-bg);border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.03);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  max-width:920px;
+  margin:0 auto;
+}
+#myCanvas{display:block;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03));}
+
+.info{background:var(--glass);padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+.info h2{color:var(--gold-400);margin-top:0}
+.drawn-list{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px}
+.drawn-list li{background:rgba(255,255,255,0.04);padding:6px 10px;border-radius:8px;color:var(--muted);font-weight:600}
+.hint{font-size:0.9rem;color:rgba(255,255,255,0.6)}
+
+.site-footer{text-align:center;padding:18px 0;color:rgba(255,255,255,0.12);border-top:1px solid rgba(255,255,255,0.02);margin-top:32px}
+
+/* small decorative sparkle */
+.brand:after{content:'';width:6px;height:6px;background:var(--gold-400);display:inline-block;margin-left:6px;border-radius:50%;box-shadow:0 0 8px var(--gold-400)}
+
+/* Make canvas responsive and keep a pleasant max height */
+.canvas-wrap{max-height:600px;flex:1}
+#myCanvas{width:100%;height:auto;max-height:520px;max-width:880px;border-radius:10px}
+
+/* prominent number panel next to canvas */
+.number-section{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:320px;
+  padding:12px;
+}
+
+.number-label{
+  margin:0 0 10px 0;
+  color:var(--muted);
+  font-size:1rem;
+  background:transparent;
+  padding:6px 10px;
+  border-radius:8px;
+  text-align:center;
+}
+
+.number-large{
+  margin:0;
+  color:var(--gold-400);
+  font-weight:800;
+  font-size:5rem;
+  line-height:1;
+  text-shadow:0 10px 30px rgba(0,0,0,0.6), 0 2px 6px rgba(212,175,55,0.08);
+  background:linear-gradient(180deg, rgba(212,175,55,0.06), rgba(255,255,255,0.02));
+  padding:18px 22px;
+  border-radius:12px;
+  min-width:200px;
+  text-align:center;
+  box-shadow:0 8px 30px rgba(2,6,2,0.45) inset;
+}
+
+@media(max-width:900px){
+  .number-section{width:100%;padding-top:10px}
+  .number-large{font-size:2.4rem;padding:12px}
+}
+
+/* accessibility focus */
+.cta:focus{outline:3px solid rgba(212,175,55,0.22);outline-offset:3px}
+
+/* small animation */
+@keyframes floatUp{from{transform:translateY(4px)}to{transform:translateY(-4px)}}
+.brand .logo{animation:floatUp 3s ease-in-out infinite alternate}
